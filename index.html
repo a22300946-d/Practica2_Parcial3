@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gestor de Citas</title>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1 class="brand">Gestor de Citas</h1>
+            
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="layout">
+
+            <!-- Formulario -->
+            <aside class="card panel">
+                <div class="panel-header">
+                    <h2 id="form-title">Agregar cita</h2>
+                </div>
+
+                <div id="message" class="msg hidden" role="status" aria-live="polite"></div>
+
+                <form id="appointment-form" class="form">
+                    <input type="hidden" id="id" />
+
+                    <label class="field">
+                        <span class="label-text">Nombre*</span>
+                        <input type="text" id="name" placeholder="Nombre del cliente" required maxlength="150" />
+                    </label>
+
+                    <label class="field">
+                        <span class="label-text">Telefono*</span>
+                        <input type="tel" id="phone" placeholder="Solo digitos" required />
+                    </label>
+
+                    <div class="row">
+                        <label class="field half">
+                            <span class="label-text">Fecha*</span>
+                            <input type="date" id="date" required />
+                        </label>
+
+                        <label class="field half">
+                            <span class="label-text">Hora*</span>
+                            <input type="time" id="time" required />
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span class="label-text">Motivo*</span>
+                        <input type="text" id="reason" required maxlength="255" />
+                    </label>
+
+                    <label class="field">
+                        <span class="label-text">Notas (opcional)</span>
+                        <textarea id="notes" rows="3" placeholder="Notas adicionales (solo se muestran si existen)"></textarea>
+                    </label>
+
+                    <label id="status-label" class="field hidden">
+                        <span class="label-text">Estado</span>
+                        <select id="status">
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Completada">Completada</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" id="save-btn" class="btn primary">Guardar</button>
+                        <button type="button" id="cancel-btn" class="btn ghost">Cancelar</button>
+                    </div>
+
+                    <p class="small muted">Campos con * son obligatorios.</p>
+                </form>
+            </aside>
+
+            <!-- Tabla -->
+            <section class="card table-panel">
+                <div class="table-header">
+                    <div class="controls">
+                        <button id="btn-refresh" class="btn outline"> Refrescar</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table" aria-describedby="appointments-list">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Telefono</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Motivo</th>
+                                <th>Notas</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-body">
+                            <tr><td colspan="8" class="muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="small muted">Hecho por 22300946 y 22300906</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
